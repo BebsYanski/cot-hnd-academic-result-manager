@@ -1,0 +1,30 @@
+{
+  "name": "@srm/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Academic Results Manager desktop UI (React + Vite, local-first).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@srm/core": "*",
+    "lucide-react": "0.577.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tailwind-merge": "2.6.1",
+    "xlsx": "0.18.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.1",
+    "@types/react": "18.3.27",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "6.1.1",
+    "tailwindcss": "4.3.1",
+    "typescript": "5.9.3",
+    "vite": "8.3.7"
+  }
+}

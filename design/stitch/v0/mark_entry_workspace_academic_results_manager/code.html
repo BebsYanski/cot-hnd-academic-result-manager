@@ -1,0 +1,662 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mark Entry Workspace — Academic Results Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'action-blue': '#1D5BB8',
+        'on-action-blue': '#FFFFFF',
+        'action-blue-container': '#DCE8FA',
+        'on-action-blue-container': '#0E3570',
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00244F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#163A6C',
+        'light-on-primary-container': '#D6E3FF',
+        'light-secondary': '#545F75',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D5E0FA',
+        'light-on-secondary-container': '#263145',
+        'light-tertiary': '#3D1C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5D2E00',
+        'light-on-tertiary-container': '#FFDCC4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F5F8',
+        'light-on-background': '#1A1B1F',
+        'light-surface': '#F4F5F8',
+        'light-surface-dim': '#DAD9DE',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F9FC',
+        'light-surface-container': '#EEEDF2',
+        'light-surface-container-high': '#E8E7EC',
+        'light-surface-container-highest': '#E3E2E7',
+        'light-on-surface': '#1A1B1F',
+        'light-surface-variant': '#E0E2ED',
+        'light-on-surface-variant': '#43474F',
+        'light-outline': '#747780',
+        'light-outline-variant': '#D0D4DF',
+        'light-inverse-surface': '#2F3034',
+        'light-inverse-on-surface': '#F1F0F5',
+        'light-inverse-primary': '#AAC7FF',
+        'dark-primary': '#AAC7FF',
+        'dark-on-primary': '#063061',
+        'dark-primary-container': '#163A6C',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#BBC7E0',
+        'dark-on-secondary': '#263145',
+        'dark-secondary-container': '#3E495E',
+        'dark-on-secondary-container': '#D7E3FD',
+        'dark-tertiary': '#FFB780',
+        'dark-on-tertiary': '#4E2600',
+        'dark-tertiary-container': '#5D2E00',
+        'dark-on-tertiary-container': '#FFDCC4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121317',
+        'dark-on-background': '#E3E2E7',
+        'dark-surface': '#121317',
+        'dark-surface-dim': '#121317',
+        'dark-surface-bright': '#38393D',
+        'dark-surface-container-lowest': '#0D0E12',
+        'dark-surface-container-low': '#1A1B1F',
+        'dark-surface-container': '#1E2023',
+        'dark-surface-container-high': '#292A2E',
+        'dark-surface-container-highest': '#333539',
+        'dark-on-surface': '#E3E2E7',
+        'dark-surface-variant': '#43474F',
+        'dark-on-surface-variant': '#C4C6D0',
+        'dark-outline': '#8D909A',
+        'dark-outline-variant': '#43474F',
+        'dark-inverse-surface': '#E3E2E7',
+        'dark-inverse-on-surface': '#2F3034',
+        'dark-inverse-primary': '#3F5F93',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Schibsted+Grotesk:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Navigation Sidebar (Exact Shell Parity) -->
+    <aside id="app-sidebar" class="w-64 shrink-0 min-h-[1024px] bg-light-primary text-light-on-primary flex flex-col border-r border-light-primary-container transition-all duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="h-16 px-gutter-md flex items-center gap-gutter-sm border-b border-light-primary-container shrink-0">
+        <div class="w-9 h-9 rounded bg-light-primary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md text-light-on-primary" aria-hidden="true">school</span>
+        </div>
+        <div class="min-w-0">
+          <p class="font-headline text-label-lg text-light-on-primary leading-tight" data-design-text-token="label-lg">Academic Results</p>
+          <p class="font-body text-label-md text-light-on-primary-container leading-tight" data-design-text-token="label-md">UB College of Tech</p>
+        </div>
+      </div>
+
+      <nav aria-label="Main navigation" class="flex-1 px-gutter-sm py-gutter-md flex flex-col gap-gutter-xs overflow-y-auto">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container/60 hover:text-light-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">dashboard</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="#sessions" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container/60 hover:text-light-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">calendar_month</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Academic Sessions</span>
+        </a>
+        <a href="#students" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container/60 hover:text-light-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">groups</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Students</span>
+        </a>
+        <a href="#departments" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container/60 hover:text-light-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">apartment</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Departments &amp; Programmes</span>
+        </a>
+        <a href="#courses" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container/60 hover:text-light-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">menu_book</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Courses</span>
+        </a>
+        <a href="#mark-entry" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-primary-container text-light-on-primary font-medium">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">edit_note</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Mark Entry</span>
+        </a>
+        <a href="#results" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container/60 hover:text-light-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">assignment_turned_in</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Results &amp; Transcripts</span>
+        </a>
+        <a href="#reports" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container/60 hover:text-light-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">bar_chart</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Reports &amp; Statistics</span>
+        </a>
+        <a href="#import-export" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container/60 hover:text-light-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">upload_file</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Import &amp; Export</span>
+        </a>
+        <a href="#communication" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container/60 hover:text-light-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">mail</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Communication</span>
+        </a>
+
+        <div class="my-gutter-sm border-t border-light-primary-container"></div>
+
+        <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container/60 hover:text-light-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">settings</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+        </a>
+        <a href="#help" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary-container/60 hover:text-light-on-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">help</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Help &amp; Support</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Application Bar (Exact Shell Parity) -->
+      <header class="h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md shrink-0">
+        <div class="flex items-center gap-gutter-md">
+          <button id="sidebar-toggle" type="button" aria-label="Toggle navigation sidebar" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-action-blue transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_today</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">2025/2026 • First Semester</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container" role="status">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">cloud_done</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Backed up today, 09:15 AM</span>
+          </div>
+
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help_outline</span>
+            <span class="font-label text-label-md hidden md:inline" data-design-text-token="label-md">Guided Help</span>
+          </button>
+
+          <button type="button" aria-label="3 unread notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-light-error text-light-on-error tabular-nums">
+              <span class="font-label text-label-md" data-design-text-token="label-md">3</span>
+            </span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="font-label text-label-md" data-design-text-token="label-md">MM</span>
+            </div>
+            <div class="hidden lg:block">
+              <p class="font-label text-label-md text-light-on-surface leading-tight" data-design-text-token="label-md">Mr. Megoze</p>
+              <p class="font-body text-label-md text-light-on-surface-variant leading-tight" data-design-text-token="label-md">Academic Administrator</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="flex-1 p-gutter-lg max-w-[1440px] w-full mx-auto flex flex-col gap-gutter-md">
+
+        <!-- Page Header & Primary Actions -->
+        <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Mark Entry Workspace</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Select a course below to enter or paste Continuous Assessment (CA) and Examination marks.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="undo-btn" type="button" onclick="undoLastEdit()" disabled class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">undo</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Undo Last Edit</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Import Excel File</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Export to Excel</span>
+            </button>
+            <button type="button" onclick="confirmSubmitReview()" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-action-blue text-on-action-blue hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Submit for Review</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Course Selector Bar -->
+        <section aria-label="Course selection filters" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Academic Session</span>
+            <select class="rounded border-light-outline-variant bg-light-surface-container-low font-body text-body-sm text-light-on-surface focus:border-action-blue focus:ring-action-blue">
+              <option selected>2025/2026</option>
+              <option>2024/2025</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Semester</span>
+            <select class="rounded border-light-outline-variant bg-light-surface-container-low font-body text-body-sm text-light-on-surface focus:border-action-blue focus:ring-action-blue">
+              <option selected>First Semester</option>
+              <option>Second Semester</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Level</span>
+            <select class="rounded border-light-outline-variant bg-light-surface-container-low font-body text-body-sm text-light-on-surface focus:border-action-blue focus:ring-action-blue">
+              <option selected>Level 300</option>
+              <option>Level 200</option>
+              <option>Level 400</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Department</span>
+            <select class="rounded border-light-outline-variant bg-light-surface-container-low font-body text-body-sm text-light-on-surface focus:border-action-blue focus:ring-action-blue">
+              <option selected>CSN — Computer Science &amp; Network</option>
+              <option>EPS — Electrical Power Systems</option>
+              <option>SWE — Software Engineering</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Course</span>
+            <select class="rounded border-light-outline-variant bg-light-surface-container-low font-body text-body-sm text-light-on-surface focus:border-action-blue focus:ring-action-blue">
+              <option selected>CSN3102 — Network Security &amp; Admin</option>
+              <option>CSN3104 — Routing &amp; Switching</option>
+              <option>CSN3106 — Cloud Infrastructure</option>
+            </select>
+          </label>
+        </section>
+
+        <!-- Completion Progress & Autosave Bar -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-gutter-md py-gutter-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md flex-1">
+            <div class="flex flex-col gap-gutter-xs flex-1 max-w-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span id="completion-text" class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">7 of 10 shown students have complete marks (42 of 48 total)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+                <div id="completion-bar" class="h-full bg-action-blue rounded-full transition-all duration-surface-enter" style="width: 70%;"></div>
+              </div>
+            </div>
+          </div>
+          <div id="autosave-status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-success-container text-on-success-container shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">All changes saved automatically</span>
+          </div>
+        </section>
+
+        <!-- Live Validation Warning Banner -->
+        <div id="validation-banner" role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-light-error-container text-light-on-error-container border border-light-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+            <span id="validation-message" class="font-body text-body-md" data-design-text-token="body-md">
+              Row 4 (CT24A004 — Ngwa Samuel Che): CA mark &#34;34&#34; exceeds the maximum allowed 30 marks. Please correct it before submitting.
+            </span>
+          </div>
+        </div>
+
+        <!-- Main Split: Spreadsheet Table + Right Course & Help Panel -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left 9 Cols: Excel-Familiar Mark Entry Table -->
+          <section aria-label="Student marks table" class="xl:col-span-9 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="overflow-x-auto max-h-[560px] overflow-y-auto">
+              <table id="marks-table" class="w-full border-collapse text-left">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant sticky top-0 z-10">
+                  <tr>
+                    <th scope="col" class="w-14 px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant text-center">S/N</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Student Number</th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Student Name</th>
+                    <th scope="col" class="w-32 px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant text-right">CA Mark (/30)</th>
+                    <th scope="col" class="w-32 px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant text-right">Exam Mark (/70)</th>
+                    <th scope="col" class="w-24 px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant text-right">Total (/100)</th>
+                    <th scope="col" class="w-20 px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant text-center">Grade</th>
+                    <th scope="col" class="w-40 px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="marks-tbody" class="divide-y divide-light-outline-variant">
+                  <!-- Rows populated and interactive via script -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Right 3 Cols: Course Information & Mark-Entry Instructions -->
+          <aside class="xl:col-span-3 flex flex-col gap-gutter-md">
+            <!-- Course Details Card -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Course Information</h2>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-action-blue-container text-on-action-blue-container font-label text-label-md" data-design-text-token="label-md">In Progress</span>
+              </header>
+              <dl class="flex flex-col gap-gutter-sm">
+                <div class="flex justify-between gap-gutter-sm">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Course Code</dt>
+                  <dd class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">CSN3102</dd>
+                </div>
+                <div class="flex justify-between gap-gutter-sm">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Title</dt>
+                  <dd class="font-body text-body-sm text-light-on-surface text-right" data-design-text-token="body-sm">Network Security &amp; Admin</dd>
+                </div>
+                <div class="flex justify-between gap-gutter-sm">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Instructor</dt>
+                  <dd class="font-body text-body-sm text-light-on-surface text-right" data-design-text-token="body-sm">Dr. Emmanuel Tabi</dd>
+                </div>
+                <div class="flex justify-between gap-gutter-sm">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Credit Value</dt>
+                  <dd class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">4 Credits</dd>
+                </div>
+                <div class="flex justify-between gap-gutter-sm">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Maximum CA</dt>
+                  <dd class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">30</dd>
+                </div>
+                <div class="flex justify-between gap-gutter-sm">
+                  <dt class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Maximum Exam</dt>
+                  <dd class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">70</dd>
+                </div>
+              </dl>
+            </article>
+
+            <!-- Mark-Entry Instructions Card -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <header class="flex items-center gap-gutter-xs pb-gutter-sm border-b border-light-outline-variant">
+                <span class="material-symbols-outlined text-title-md text-action-blue" aria-hidden="true">tips_and_updates</span>
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">How to Enter Marks</h2>
+              </header>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-light-on-surface-variant">
+                <li class="flex items-start gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-md text-action-blue shrink-0" aria-hidden="true">keyboard</span>
+                  <span data-design-text-token="body-sm">Click any CA or Exam cell and type. Press <strong>Enter</strong> or <strong>Arrow keys</strong> to move between rows.</span>
+                </li>
+                <li class="flex items-start gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-md text-action-blue shrink-0" aria-hidden="true">content_paste</span>
+                  <span data-design-text-token="body-sm">Copy a column of marks from Microsoft Excel and paste directly into the first cell.</span>
+                </li>
+                <li class="flex items-start gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-md text-success shrink-0" aria-hidden="true">calculate</span>
+                  <span data-design-text-token="body-sm">Total marks and letter grades update automatically as you type.</span>
+                </li>
+                <li class="flex items-start gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-md text-warning shrink-0" aria-hidden="true">shield</span>
+                  <span data-design-text-token="body-sm">Marks outside 0–30 (CA) or 0–70 (Exam) are flagged immediately so mistakes cannot slip through.</span>
+                </li>
+              </ul>
+            </article>
+          </aside>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog for Submit for Review -->
+  <div id="submit-modal" hidden class="fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-md w-full p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-headline-md text-warning shrink-0" aria-hidden="true">fact_check</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Submit Marks for Review?</h2>
+          <p id="modal-desc" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Please resolve any highlighted validation errors or missing marks before final approval. You can still edit marks until they are approved.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <button type="button" onclick="document.getElementById(&#39;submit-modal&#39;).hidden = true" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-label text-label-lg">Cancel</button>
+        <button type="button" onclick="completeSubmitReview()" class="px-gutter-md py-gutter-sm rounded bg-action-blue text-on-action-blue hover:bg-light-primary-container font-label text-label-lg">Confirm Submission</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('sidebar-toggle');
+      var sidebar = document.getElementById('app-sidebar');
+      if (toggle && sidebar) {
+        toggle.addEventListener('click', function () {
+          sidebar.classList.toggle('hidden');
+        });
+      }
+    })();
+
+    var students = [
+      { id: 'CT24A001', name: 'Ndi Clarisse Mbah', ca: 24, exam: 54 },
+      { id: 'CT24A002', name: 'Tanyi Boris Enow', ca: 21, exam: 49 },
+      { id: 'CT24A003', name: 'Fomum Grace Bih', ca: 27, exam: 58 },
+      { id: 'CT24A004', name: 'Ngwa Samuel Che', ca: 34, exam: 45 },
+      { id: 'CT24A005', name: 'Ayuk Brenda Ako', ca: 19, exam: null },
+      { id: 'CT24A006', name: 'Kengne Brice Fotso', ca: 26, exam: 51 },
+      { id: 'CT24A007', name: 'Ashu Miranda Eta', ca: 22, exam: 44 },
+      { id: 'CT24A008', name: 'Mbiydzenyuy Paul', ca: null, exam: null },
+      { id: 'CT24A009', name: 'Ebot Vanessa Orock', ca: 28, exam: 60 },
+      { id: 'CT24A010', name: 'Foncham Lionel Nfor', ca: 18, exam: 41 }
+    ];
+
+    var undoStack = [];
+
+    function calcGrade(total) {
+      if (total >= 80) return 'A';
+      if (total >= 70) return 'B+';
+      if (total >= 60) return 'B';
+      if (total >= 55) return 'C+';
+      if (total >= 50) return 'C';
+      if (total >= 45) return 'D+';
+      if (total >= 40) return 'D';
+      return 'F';
+    }
+
+    function getRowStatus(s) {
+      var caInvalid = s.ca !== null && (s.ca < 0 || s.ca > 30);
+      var examInvalid = s.exam !== null && (s.exam < 0 || s.exam > 70);
+      if (caInvalid || examInvalid) {
+        return { label: 'Needs Attention', cls: 'bg-light-error-container text-light-on-error-container', icon: 'error' };
+      }
+      if (s.ca !== null && s.exam !== null) {
+        return { label: 'Completed', cls: 'bg-success-container text-on-success-container', icon: 'check_circle' };
+      }
+      if (s.ca !== null || s.exam !== null) {
+        return { label: 'In Progress', cls: 'bg-warning-container text-on-warning-container', icon: 'schedule' };
+      }
+      return { label: 'Not Started', cls: 'bg-light-surface-container text-light-on-surface-variant', icon: 'radio_button_unchecked' };
+    }
+
+    function renderTable() {
+      var tbody = document.getElementById('marks-tbody');
+      tbody.innerHTML = '';
+      var completeCount = 0;
+      var firstErrorMsg = '';
+
+      students.forEach(function (s, idx) {
+        var caInvalid = s.ca !== null && (s.ca < 0 || s.ca > 30);
+        var examInvalid = s.exam !== null && (s.exam < 0 || s.exam > 70);
+        if (caInvalid && !firstErrorMsg) {
+          firstErrorMsg = 'Row ' + (idx + 1) + ' (' + s.id + ' — ' + s.name + '): CA mark "' + s.ca + '" exceeds the maximum allowed 30 marks. Please correct it before submitting.';
+        } else if (examInvalid && !firstErrorMsg) {
+          firstErrorMsg = 'Row ' + (idx + 1) + ' (' + s.id + ' — ' + s.name + '): Examination mark "' + s.exam + '" exceeds the maximum allowed 70 marks.';
+        }
+
+        var hasBoth = s.ca !== null && s.exam !== null && !caInvalid && !examInvalid;
+        if (hasBoth) completeCount++;
+        var total = (s.ca !== null && s.exam !== null) ? (s.ca + s.exam) : null;
+        var grade = (total !== null && !caInvalid && !examInvalid) ? calcGrade(total) : '—';
+        var st = getRowStatus(s);
+
+        var tr = document.createElement('tr');
+        tr.className = (caInvalid || examInvalid)
+          ? 'bg-light-error-container/25 hover:bg-light-error-container/35 transition-colors duration-state-change'
+          : 'hover:bg-light-surface-container-low transition-colors duration-state-change';
+
+        tr.innerHTML =
+          '<td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface-variant text-center tabular-nums">' + (idx + 1) + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md text-light-primary tabular-nums">' + s.id + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">' + s.name + '</td>' +
+          '<td class="px-gutter-sm py-gutter-xs text-right">' +
+            '<input type="number" min="0" max="30" data-row="' + idx + '" data-field="ca" value="' + (s.ca !== null ? s.ca : '') + '" aria-label="CA mark for ' + s.name + '" ' +
+            'class="w-24 text-right font-mono text-mono-md tabular-nums rounded px-gutter-sm py-gutter-xs border ' +
+            (caInvalid ? 'border-light-error bg-light-error-container text-light-on-error-container focus:ring-light-error' : 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface focus:border-action-blue focus:ring-action-blue') + '" />' +
+          '</td>' +
+          '<td class="px-gutter-sm py-gutter-xs text-right">' +
+            '<input type="number" min="0" max="70" data-row="' + idx + '" data-field="exam" value="' + (s.exam !== null ? s.exam : '') + '" aria-label="Exam mark for ' + s.name + '" ' +
+            'class="w-24 text-right font-mono text-mono-md tabular-nums rounded px-gutter-sm py-gutter-xs border ' +
+            (examInvalid ? 'border-light-error bg-light-error-container text-light-on-error-container focus:ring-light-error' : 'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface focus:border-action-blue focus:ring-action-blue') + '" />' +
+          '</td>' +
+          '<td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface text-right tabular-nums">' + (total !== null ? total : '—') + '</td>' +
+          '<td class="px-gutter-sm py-gutter-sm font-label text-label-lg text-light-on-surface text-center">' + grade + '</td>' +
+          '<td class="px-gutter-md py-gutter-sm">' +
+            '<span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full ' + st.cls + '">' +
+              '<span class="material-symbols-outlined text-label-md" aria-hidden="true">' + st.icon + '</span>' +
+              '<span class="font-label text-label-md">' + st.label + '</span>' +
+            '</span>' +
+          '</td>';
+
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('completion-text').textContent = completeCount + ' of ' + students.length + ' shown students have complete marks (' + (35 + completeCount) + ' of 48 total)';
+      document.getElementById('completion-bar').style.width = Math.round((completeCount / students.length) * 100) + '%';
+
+      var banner = document.getElementById('validation-banner');
+      if (firstErrorMsg) {
+        banner.hidden = false;
+        document.getElementById('validation-message').textContent = firstErrorMsg;
+      } else {
+        banner.hidden = true;
+      }
+
+      document.getElementById('undo-btn').disabled = undoStack.length === 0;
+    }
+
+    document.getElementById('marks-tbody').addEventListener('change', function (e) {
+      var input = e.target;
+      if (!input || input.tagName !== 'INPUT') return;
+      var row = parseInt(input.getAttribute('data-row'), 10);
+      var field = input.getAttribute('data-field');
+      var prev = students[row][field];
+      var next = input.value === '' ? null : Number(input.value);
+      undoStack.push({ row: row, field: field, value: prev });
+      students[row][field] = next;
+      renderTable();
+      var saveEl = document.getElementById('autosave-status');
+      saveEl.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span><span class="font-label text-label-md">Saved just now</span>';
+    });
+
+    document.getElementById('marks-tbody').addEventListener('keydown', function (e) {
+      var input = e.target;
+      if (!input || input.tagName !== 'INPUT') return;
+      var row = parseInt(input.getAttribute('data-row'), 10);
+      var field = input.getAttribute('data-field');
+      if (e.key === 'Enter' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        var next = document.querySelector('input[data-row="' + (row + 1) + '"][data-field="' + field + '"]');
+        if (next) next.focus();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        var prev = document.querySelector('input[data-row="' + (row - 1) + '"][data-field="' + field + '"]');
+        if (prev) prev.focus();
+      }
+    });
+
+    function undoLastEdit() {
+      if (undoStack.length === 0) return;
+      var last = undoStack.pop();
+      students[last.row][last.field] = last.value;
+      renderTable();
+    }
+
+    function confirmSubmitReview() {
+      document.getElementById('submit-modal').hidden = false;
+    }
+
+    function completeSubmitReview() {
+      document.getElementById('submit-modal').hidden = true;
+      var saveEl = document.getElementById('autosave-status');
+      saveEl.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">verified</span><span class="font-label text-label-md">Submitted for Review</span>';
+    }
+
+    renderTable();
+  </script>
+
+
+</body></html>

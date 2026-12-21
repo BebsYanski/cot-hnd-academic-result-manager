@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* Stitch v2 design tokens (design/stitch/v2/academic_results_manager_design_system.md) */
+@theme {
+  --font-display: "Afacad Flux", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-navy: #002046;
+  --color-navy-700: #1B365D;
+  --color-navy-600: #2A4A78;
+  --color-navy-500: #3D5F8F;
+
+  --color-primary: #0051D5;
+  --color-primary-hover: #0043B0;
+  --color-primary-soft: #DBE1FF;
+  --color-primary-line: #B4C5FF;
+  --color-primary-dark: #00174B;
+
+  --color-canvas: #F4F6F9;
+  --color-surface: #FFFFFF;
+  --color-sunken: #F8FAFC;
+  --color-ink: #0D1C2E;
+  --color-ink-soft: #44474E;
+  --color-muted: #74777F;
+  --color-line: #E2E8F0;
+  --color-line-strong: #CBD5E1;
+
+  --color-success: #15803D;
+  --color-success-dark: #14532D;
+  --color-success-soft: #DCFCE7;
+  --color-success-line: #BBF7D0;
+
+  --color-warning: #B45309;
+  --color-warning-dark: #78350F;
+  --color-warning-soft: #FEF3C7;
+  --color-warning-line: #FDE68A;
+
+  --color-danger: #BA1A1A;
+  --color-danger-dark: #93000A;
+  --color-danger-soft: #FFDAD6;
+  --color-danger-line: #FECACA;
+
+  --radius-card: 12px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: var(--color-canvas);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute !important;
+    left: 0;
+    top: 0;
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #fff;
+  }
+  .print-page {
+    break-after: page;
+    page-break-after: always;
+  }
+  .print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}

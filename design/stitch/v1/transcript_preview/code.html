@@ -1,0 +1,534 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transcript Preview — Academic Results Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#002046',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B365D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#00174B',
+        'light-tertiary': '#475569',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E2E8F0',
+        'light-on-tertiary-container': '#0F172A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F6F9',
+        'light-on-background': '#0D1C2E',
+        'light-surface': '#F4F6F9',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#EFF4FF',
+        'light-surface-container-high': '#E6EEFF',
+        'light-surface-container-highest': '#D5E3FC',
+        'light-on-surface': '#0D1C2E',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#1B365D',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#AEC7F7',
+        'dark-primary': '#AEC7F7',
+        'dark-on-primary': '#143057',
+        'dark-primary-container': '#1B365D',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#0053DB',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-tertiary': '#94A3B8',
+        'dark-on-tertiary': '#0F172A',
+        'dark-tertiary-container': '#334155',
+        'dark-on-tertiary-container': '#F1F5F9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#051425',
+        'dark-on-background': '#D5E3FC',
+        'dark-surface': '#051425',
+        'dark-surface-dim': '#051425',
+        'dark-surface-bright': '#2C3A4D',
+        'dark-surface-container-lowest': '#010F20',
+        'dark-surface-container-low': '#0D1C2E',
+        'dark-surface-container': '#122032',
+        'dark-surface-container-high': '#1D2B3D',
+        'dark-surface-container-highest': '#283648',
+        'dark-on-surface': '#D5E3FC',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#D5E3FC',
+        'dark-inverse-on-surface': '#233144',
+        'dark-inverse-primary': '#465F88',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface text-light-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Navigation Sidebar -->
+    <aside class="w-64 shrink-0 bg-light-primary-container text-light-on-primary-container flex flex-col justify-between min-h-[1024px] p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-9 h-9 rounded bg-light-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg text-light-on-secondary" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-primary-container leading-tight">Academic Results</span>
+            <span class="font-label text-label-sm text-light-inverse-primary">UB College of Technology</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span class="font-body text-body-md">Dashboard</span>
+          </a>
+          <a href="../academic-sessions/AcademicSessions.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span class="font-body text-body-md">Academic Sessions</span>
+          </a>
+          <a href="../students/StudentDirectory.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span class="font-body text-body-md">Students</span>
+          </a>
+          <a href="../departments/DepartmentManagement.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+            <span class="font-body text-body-md">Departments &amp; Programmes</span>
+          </a>
+          <a href="../courses/CourseManagement.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span class="font-body text-body-md">Courses</span>
+          </a>
+          <a href="../mark-entry/MarkEntryWorkspace.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+            <span class="font-body text-body-md">Mark Entry</span>
+          </a>
+          <a href="../results-review/ResultsReview.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-secondary text-light-on-secondary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">grading</span>
+            <span class="font-label text-label-lg">Results &amp; Transcripts</span>
+          </a>
+          <a href="../reports-analytics/ReportsAnalytics.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+            <span class="font-body text-body-md">Reports &amp; Statistics</span>
+          </a>
+          <a href="../import-export/ExcelImportWizard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+            <span class="font-body text-body-md">Import &amp; Export</span>
+          </a>
+          <a href="../communication/CommunicationWorkspace.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+            <span class="font-body text-body-md">Communication</span>
+          </a>
+          <a href="../settings-backup/SettingsAndBackup.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span class="font-body text-body-md">Settings</span>
+          </a>
+          <a href="../settings-backup/SettingsAndBackup.html#help-centre" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+            <span class="font-body text-body-md">Help &amp; Support</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-sm rounded bg-light-primary flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-light-inverse-primary" aria-hidden="true">verified_user</span>
+          <span class="font-label text-label-md text-light-on-primary-container">Data Safety Active</span>
+        </div>
+        <p class="font-body text-body-sm text-light-inverse-primary">Changes save automatically and back up locally every 15 minutes.</p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md shrink-0">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">calendar_today</span>
+            <span class="font-label text-label-md text-light-on-surface">Session: 2025/2026 — First Semester</span>
+            <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <a href="../settings-backup/SettingsAndBackup.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container hover:opacity-90">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">cloud_done</span>
+            <span class="font-label text-label-sm">Backed up 10 mins ago</span>
+          </a>
+          <button type="button" aria-label="Notifications (3 pending)" class="relative inline-flex items-center justify-center p-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-1 right-1 inline-flex items-center justify-center px-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm tabular-nums">3</span>
+          </button>
+          <a href="../settings-backup/SettingsAndBackup.html#help-centre" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">help_outline</span>
+            <span class="font-label text-label-md">Guide</span>
+          </a>
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md">MM</div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-light-on-surface leading-tight">Mr. Megoze</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant leading-tight">Academic Admin</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Toolbar -->
+        <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <a href="../results-review/ResultsReview.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+              <span>Back to Results</span>
+            </a>
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Official Transcript Preview</h1>
+            <select id="student-select" aria-label="Select student transcript" class="rounded border-light-secondary bg-light-surface-container-lowest font-label text-label-md text-light-on-surface">
+              <option value="CT24A018" selected>CT24A018 — Ngwa Emmanuel Fon</option>
+              <option value="CT24A019">CT24A019 — Tanyi Clarisse Besong</option>
+              <option value="CT24C002">CT24C002 — Mbah Pascaline Ndum (Approved)</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" id="bulk-transcripts-btn" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_zip</span>
+              <span>Generate Bulk Transcripts (48)</span>
+            </button>
+            <button type="button" id="save-pdf-btn" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-secondary text-light-on-secondary hover:bg-light-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+              <span>Save Individual PDF</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Formal Printable Transcript Paper -->
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl max-w-4xl w-full mx-auto flex flex-col gap-gutter-lg">
+          <!-- Institutional Heading -->
+          <header class="border-b-2 border-light-primary pb-gutter-md flex items-start justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-14 h-14 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-display-md" aria-hidden="true">school</span>
+              </div>
+              <div>
+                <p class="font-label text-label-md text-light-on-surface-variant uppercase">Republic of Cameroon • Ministry of Higher Education</p>
+                <h2 class="font-headline text-headline-lg text-light-primary">UNIVERSITY OF BUEA</h2>
+                <p class="font-title text-title-md text-light-on-surface">College of Technology (COT) — Academic Transcript</p>
+              </div>
+            </div>
+            <div class="text-right flex flex-col items-end gap-gutter-xs">
+              <span id="transcript-status-badge" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">DRAFT COPY — NOT YET PUBLISHED</span>
+              <span id="transcript-ref" class="font-mono text-mono-sm text-light-on-surface-variant">Ref: UB/COT/2025/CT24A018</span>
+            </div>
+          </header>
+
+          <!-- Student & Session Information -->
+          <section class="grid grid-cols-2 gap-gutter-md p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex justify-between">
+                <span class="text-light-on-surface-variant">Student Name:</span>
+                <span id="transcript-student-name" class="font-label text-label-md text-light-on-surface">NGWA EMMANUEL FON</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-light-on-surface-variant">Matricule Number:</span>
+                <span id="transcript-matricule" class="font-mono text-mono-md text-light-on-surface">CT24A018</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-light-on-surface-variant">Department / Speciality:</span>
+                <span id="transcript-dept" class="font-label text-label-md text-light-on-surface">Computer Science &amp; Network (CSN)</span>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex justify-between">
+                <span class="text-light-on-surface-variant">Academic Session:</span>
+                <span class="font-label text-label-md text-light-on-surface">2025/2026</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-light-on-surface-variant">Semester:</span>
+                <span class="font-label text-label-md text-light-on-surface">First Semester</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-light-on-surface-variant">Level:</span>
+                <span id="transcript-level" class="font-label text-label-md text-light-on-surface">Level 300</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Course Results Table -->
+          <table class="w-full text-left border-collapse border border-light-outline-variant">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface">Course Code</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface">Course Title</th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface text-center">Credits</th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface text-center">CA (/30)</th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface text-center">Exam (/70)</th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface text-center">Total</th>
+                <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface text-center">Grade</th>
+              </tr>
+            </thead>
+            <tbody id="transcript-courses-body" class="divide-y divide-light-outline-variant font-body text-body-sm"></tbody>
+            <tfoot class="bg-light-surface-container-low border-t-2 border-light-outline-variant">
+              <tr>
+                <td colspan="2" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface">Semester Summary</td>
+                <td id="transcript-credits" class="px-gutter-sm py-gutter-sm text-center font-label text-label-md text-light-on-surface tabular-nums">18</td>
+                <td colspan="3" class="px-gutter-sm py-gutter-sm text-right font-label text-label-md text-light-on-surface">Semester GPA:</td>
+                <td id="transcript-gpa" class="px-gutter-sm py-gutter-sm text-center font-headline text-title-lg text-light-primary tabular-nums">3.58</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <!-- Signatures & Approval Placeholders -->
+          <footer class="grid grid-cols-3 gap-gutter-lg pt-gutter-lg border-t border-light-outline-variant">
+            <div class="flex flex-col gap-gutter-lg">
+              <div class="h-12 border-b border-light-outline"></div>
+              <div>
+                <p class="font-label text-label-md text-light-on-surface">Head of Department</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Date &amp; Stamp</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-lg">
+              <div class="h-12 border-b border-light-outline"></div>
+              <div>
+                <p class="font-label text-label-md text-light-on-surface">Faculty Officer / Admin</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Prepared by: Mr. Megoze</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-lg">
+              <div class="h-12 border-b border-light-outline"></div>
+              <div>
+                <p class="font-label text-label-md text-light-on-surface">Director, College of Technology</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Official Seal</p>
+              </div>
+            </div>
+          </footer>
+        </article>
+      </main>
+    </div>
+  </div>
+
+  <!-- Export Confirmation Modal -->
+  <div id="transcript-action-modal" hidden class="fixed inset-0 bg-light-primary bg-opacity-50 flex items-center justify-center p-gutter-lg z-50">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg max-w-md w-full flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-title-lg text-success" aria-hidden="true">check_circle</span>
+        <h2 id="transcript-modal-title" class="font-headline text-headline-md text-light-on-surface">Transcript Saved</h2>
+      </div>
+      <p id="transcript-modal-desc" class="font-body text-body-md text-light-on-surface-variant"></p>
+      <div class="flex items-center justify-end pt-gutter-sm">
+        <button type="button" id="close-transcript-modal" class="px-gutter-md py-gutter-sm rounded bg-light-secondary text-light-on-secondary font-label text-label-md">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const transcripts = {
+        'CT24A018': {
+          name: 'NGWA EMMANUEL FON',
+          reg: 'CT24A018',
+          dept: 'Computer Science & Network (CSN)',
+          level: 'Level 300',
+          approved: false,
+          credits: '18',
+          gpa: '3.58',
+          courses: [
+            { code: 'CSN 301', title: 'Database Systems & Administration', cr: 4, ca: 25, ex: 55, total: 80, grade: 'A' },
+            { code: 'CSN 304', title: 'Operating Systems & Architecture', cr: 4, ca: 24, ex: 54, total: 78, grade: 'B+' },
+            { code: 'CSN 307', title: 'Computer Networks & Routing', cr: 3, ca: 22, ex: 49, total: 71, grade: 'B+' },
+            { code: 'COT 311', title: 'Engineering Mathematics III', cr: 3, ca: 20, ex: 44, total: 64, grade: 'B' },
+            { code: 'CSN 315', title: 'System Security & Ethics', cr: 2, ca: 26, ex: 56, total: 82, grade: 'A' },
+            { code: 'CSN 319', title: 'Industrial Attachment Seminar', cr: 2, ca: 23, ex: 51, total: 74, grade: 'B+' }
+          ]
+        },
+        'CT24A019': {
+          name: 'TANYI CLARISSE BESONG',
+          reg: 'CT24A019',
+          dept: 'Computer Science & Network (CSN)',
+          level: 'Level 300',
+          approved: false,
+          credits: '18',
+          gpa: '3.89',
+          courses: [
+            { code: 'CSN 301', title: 'Database Systems & Administration', cr: 4, ca: 28, ex: 62, total: 90, grade: 'A' },
+            { code: 'CSN 304', title: 'Operating Systems & Architecture', cr: 4, ca: 27, ex: 60, total: 87, grade: 'A' },
+            { code: 'CSN 307', title: 'Computer Networks & Routing', cr: 3, ca: 25, ex: 54, total: 79, grade: 'B+' },
+            { code: 'COT 311', title: 'Engineering Mathematics III', cr: 3, ca: 24, ex: 57, total: 81, grade: 'A' },
+            { code: 'CSN 315', title: 'System Security & Ethics', cr: 2, ca: 27, ex: 59, total: 86, grade: 'A' },
+            { code: 'CSN 319', title: 'Industrial Attachment Seminar', cr: 2, ca: 26, ex: 56, total: 82, grade: 'A' }
+          ]
+        },
+        'CT24C002': {
+          name: 'MBAH PASCALINE NDUM',
+          reg: 'CT24C002',
+          dept: 'Civil Engineering (CIV)',
+          level: 'Level 300',
+          approved: true,
+          credits: '18',
+          gpa: '3.64',
+          courses: [
+            { code: 'CIV 301', title: 'Structural Analysis II', cr: 4, ca: 26, ex: 56, total: 82, grade: 'A' },
+            { code: 'CIV 304', title: 'Reinforced Concrete Design', cr: 4, ca: 24, ex: 52, total: 76, grade: 'B+' },
+            { code: 'CIV 307', title: 'Soil Mechanics & Foundation', cr: 3, ca: 22, ex: 50, total: 72, grade: 'B+' },
+            { code: 'COT 311', title: 'Engineering Mathematics III', cr: 3, ca: 21, ex: 48, total: 69, grade: 'B' },
+            { code: 'CIV 315', title: 'Hydrology & Water Resources', cr: 2, ca: 25, ex: 55, total: 80, grade: 'A' },
+            { code: 'CIV 319', title: 'Site Management & Surveying', cr: 2, ca: 24, ex: 52, total: 76, grade: 'B+' }
+          ]
+        }
+      };
+
+      const select = document.getElementById('student-select');
+      const params = new URLSearchParams(window.location.search);
+      const requestedStudent = params.get('student');
+      if (requestedStudent && transcripts[requestedStudent]) {
+        select.value = requestedStudent;
+      }
+
+      function renderTranscript(reg) {
+        const t = transcripts[reg] || transcripts['CT24A018'];
+        document.getElementById('transcript-student-name').textContent = t.name;
+        document.getElementById('transcript-matricule').textContent = t.reg;
+        document.getElementById('transcript-dept').textContent = t.dept;
+        document.getElementById('transcript-level').textContent = t.level;
+        document.getElementById('transcript-ref').textContent = 'Ref: UB/COT/2025/' + t.reg;
+        document.getElementById('transcript-credits').textContent = t.credits;
+        document.getElementById('transcript-gpa').textContent = t.gpa;
+
+        const badge = document.getElementById('transcript-status-badge');
+        if (t.approved) {
+          badge.className = 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+          badge.textContent = 'OFFICIAL APPROVED COPY';
+        } else {
+          badge.className = 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm';
+          badge.textContent = 'DRAFT COPY — NOT YET PUBLISHED';
+        }
+
+        document.getElementById('transcript-courses-body').innerHTML = t.courses.map(function(c) {
+          return '<tr>' +
+            '<td class="px-gutter-md py-gutter-sm font-mono text-mono-md">' + c.code + '</td>' +
+            '<td class="px-gutter-md py-gutter-sm">' + c.title + '</td>' +
+            '<td class="px-gutter-sm py-gutter-sm text-center tabular-nums">' + c.cr + '</td>' +
+            '<td class="px-gutter-sm py-gutter-sm text-center font-mono tabular-nums">' + c.ca + '</td>' +
+            '<td class="px-gutter-sm py-gutter-sm text-center font-mono tabular-nums">' + c.ex + '</td>' +
+            '<td class="px-gutter-sm py-gutter-sm text-center font-mono tabular-nums">' + c.total + '</td>' +
+            '<td class="px-gutter-sm py-gutter-sm text-center font-label text-label-md">' + c.grade + '</td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      select.addEventListener('change', function() {
+        renderTranscript(this.value);
+      });
+
+      const modal = document.getElementById('transcript-action-modal');
+      const modalTitle = document.getElementById('transcript-modal-title');
+      const modalDesc = document.getElementById('transcript-modal-desc');
+
+      document.getElementById('bulk-transcripts-btn').addEventListener('click', function() {
+        modalTitle.textContent = 'Bulk Transcripts Ready';
+        modalDesc.textContent = 'All 48 student transcripts for this cohort have been generated into a single folder ready for departmental filing or distribution.';
+        modal.hidden = false;
+      });
+
+      document.getElementById('save-pdf-btn').addEventListener('click', function() {
+        const t = transcripts[select.value];
+        modalTitle.textContent = 'Transcript PDF Saved';
+        modalDesc.textContent = 'Saved ' + t.reg + ' (' + t.name + ') to your local transcripts archive with Reference UB/COT/2025/' + t.reg + '.';
+        modal.hidden = false;
+      });
+
+      document.getElementById('close-transcript-modal').addEventListener('click', function() {
+        modal.hidden = true;
+      });
+
+      renderTranscript(select.value);
+    })();
+  </script>
+
+
+</body></html>

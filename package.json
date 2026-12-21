@@ -1,0 +1,17 @@
+{
+  "name": "school-result-manager",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Academic Results Manager for the University of Buea College of Technology HND programme.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @srm/desktop",
+    "build": "npm run build --workspace @srm/desktop",
+    "preview": "npm run preview --workspace @srm/desktop",
+    "test": "npm run test --workspace @srm/core",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}

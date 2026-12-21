@@ -1,0 +1,441 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports &amp; Statistics — Academic Results Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#002046',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B365D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#00174B',
+        'light-tertiary': '#475569',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E2E8F0',
+        'light-on-tertiary-container': '#0F172A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F6F9',
+        'light-on-background': '#0D1C2E',
+        'light-surface': '#F4F6F9',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#EFF4FF',
+        'light-surface-container-high': '#E6EEFF',
+        'light-surface-container-highest': '#D5E3FC',
+        'light-on-surface': '#0D1C2E',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#1B365D',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#AEC7F7',
+        'dark-primary': '#AEC7F7',
+        'dark-on-primary': '#143057',
+        'dark-primary-container': '#1B365D',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#0053DB',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-tertiary': '#94A3B8',
+        'dark-on-tertiary': '#0F172A',
+        'dark-tertiary-container': '#334155',
+        'dark-on-tertiary-container': '#F1F5F9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#051425',
+        'dark-on-background': '#D5E3FC',
+        'dark-surface': '#051425',
+        'dark-surface-dim': '#051425',
+        'dark-surface-bright': '#2C3A4D',
+        'dark-surface-container-lowest': '#010F20',
+        'dark-surface-container-low': '#0D1C2E',
+        'dark-surface-container': '#122032',
+        'dark-surface-container-high': '#1D2B3D',
+        'dark-surface-container-highest': '#283648',
+        'dark-on-surface': '#D5E3FC',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#D5E3FC',
+        'dark-inverse-on-surface': '#233144',
+        'dark-inverse-primary': '#465F88',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface text-light-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Navigation Sidebar -->
+    <aside class="w-64 shrink-0 bg-light-primary-container text-light-on-primary-container flex flex-col justify-between min-h-[1024px] p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-9 h-9 rounded bg-light-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg text-light-on-secondary" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-primary-container leading-tight">Academic Results</span>
+            <span class="font-label text-label-sm text-light-inverse-primary">UB College of Technology</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span class="font-body text-body-md">Dashboard</span>
+          </a>
+          <a href="../academic-sessions/AcademicSessions.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span class="font-body text-body-md">Academic Sessions</span>
+          </a>
+          <a href="../students/StudentDirectory.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span class="font-body text-body-md">Students</span>
+          </a>
+          <a href="../departments/DepartmentManagement.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+            <span class="font-body text-body-md">Departments &amp; Programmes</span>
+          </a>
+          <a href="../courses/CourseManagement.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span class="font-body text-body-md">Courses</span>
+          </a>
+          <a href="../mark-entry/MarkEntryWorkspace.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+            <span class="font-body text-body-md">Mark Entry</span>
+          </a>
+          <a href="../results-review/ResultsReview.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">grading</span>
+            <span class="font-body text-body-md">Results &amp; Transcripts</span>
+          </a>
+          <a href="../reports-analytics/ReportsAnalytics.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-secondary text-light-on-secondary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+            <span class="font-label text-label-lg">Reports &amp; Statistics</span>
+          </a>
+          <a href="../import-export/ExcelImportWizard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+            <span class="font-body text-body-md">Import &amp; Export</span>
+          </a>
+          <a href="../communication/CommunicationWorkspace.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+            <span class="font-body text-body-md">Communication</span>
+          </a>
+          <a href="../settings-backup/SettingsAndBackup.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span class="font-body text-body-md">Settings</span>
+          </a>
+          <a href="../settings-backup/SettingsAndBackup.html#help-centre" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+            <span class="font-body text-body-md">Help &amp; Support</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-sm rounded bg-light-primary flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-light-inverse-primary" aria-hidden="true">verified_user</span>
+          <span class="font-label text-label-md text-light-on-primary-container">Data Safety Active</span>
+        </div>
+        <p class="font-body text-body-sm text-light-inverse-primary">Changes save automatically and back up locally every 15 minutes.</p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md shrink-0">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">calendar_today</span>
+            <span class="font-label text-label-md text-light-on-surface">Session: 2025/2026 — First Semester</span>
+            <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <a href="../settings-backup/SettingsAndBackup.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container hover:opacity-90">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">cloud_done</span>
+            <span class="font-label text-label-sm">Backed up 10 mins ago</span>
+          </a>
+          <button type="button" aria-label="Notifications (3 pending)" class="relative inline-flex items-center justify-center p-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-1 right-1 inline-flex items-center justify-center px-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm tabular-nums">3</span>
+          </button>
+          <a href="../settings-backup/SettingsAndBackup.html#help-centre" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">help_outline</span>
+            <span class="font-label text-label-md">Guide</span>
+          </a>
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md">MM</div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-light-on-surface leading-tight">Mr. Megoze</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant leading-tight">Academic Admin</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Reports &amp; Statistics</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">Understand pass rates, grade distributions, and departmental performance. Only approved results are included in final statistics.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">table_view</span>
+              <span>Export to Excel</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-secondary text-light-on-secondary hover:bg-light-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">picture_as_pdf</span>
+              <span>Export Report PDF</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Overall Statistics Cards -->
+        <section class="grid grid-cols-5 gap-gutter-md">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+            <p class="font-label text-label-sm text-light-on-surface-variant">Approved Students</p>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">566</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">AMS, FSD, SWE</p>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+            <p class="font-label text-label-sm text-success">Pass Count &amp; Rate</p>
+            <p class="font-headline text-headline-lg text-success tabular-nums">498 (88.0%)</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Score ≥ 40 / 100</p>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+            <p class="font-label text-label-sm text-light-error">Fail Count &amp; Rate</p>
+            <p class="font-headline text-headline-lg text-light-error tabular-nums">68 (12.0%)</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Eligible for resit</p>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+            <p class="font-label text-label-sm text-light-on-surface-variant">Average Mark</p>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums">66.4 / 100</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Across approved courses</p>
+          </article>
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md">
+            <p class="font-label text-label-sm text-light-on-surface-variant">Mean GPA</p>
+            <p class="font-headline text-headline-lg text-light-secondary tabular-nums">3.14</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">On 4.00 scale</p>
+          </article>
+        </section>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Grade Distribution Bar Chart -->
+          <section class="col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-lg text-light-on-surface">Grade Distribution (Approved Departments)</h2>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-10 font-mono text-mono-md text-light-on-surface">A</span>
+                <div class="flex-1 h-5 rounded bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full bg-success rounded" style="width: 24%;"></div>
+                </div>
+                <span class="w-20 text-right font-body text-body-sm text-light-on-surface tabular-nums">24% (136)</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-10 font-mono text-mono-md text-light-on-surface">B+</span>
+                <div class="flex-1 h-5 rounded bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full bg-light-secondary rounded" style="width: 28%;"></div>
+                </div>
+                <span class="w-20 text-right font-body text-body-sm text-light-on-surface tabular-nums">28% (158)</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-10 font-mono text-mono-md text-light-on-surface">B</span>
+                <div class="flex-1 h-5 rounded bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full bg-light-secondary rounded" style="width: 20%;"></div>
+                </div>
+                <span class="w-20 text-right font-body text-body-sm text-light-on-surface tabular-nums">20% (113)</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-10 font-mono text-mono-md text-light-on-surface">C+</span>
+                <div class="flex-1 h-5 rounded bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full bg-light-primary rounded" style="width: 10%;"></div>
+                </div>
+                <span class="w-20 text-right font-body text-body-sm text-light-on-surface tabular-nums">10% (57)</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-10 font-mono text-mono-md text-light-on-surface">C / D</span>
+                <div class="flex-1 h-5 rounded bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full bg-warning rounded" style="width: 6%;"></div>
+                </div>
+                <span class="w-20 text-right font-body text-body-sm text-light-on-surface tabular-nums">6% (34)</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-10 font-mono text-mono-md text-light-error">F</span>
+                <div class="flex-1 h-5 rounded bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full bg-light-error rounded" style="width: 12%;"></div>
+                </div>
+                <span class="w-20 text-right font-body text-body-sm text-light-error tabular-nums">12% (68)</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Department Pass Rate Comparison -->
+          <section class="col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-lg text-light-on-surface">Department Pass Rate Comparison</h2>
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="font-label text-label-md text-light-on-surface">SWE — Software Engineering (280 students)</span>
+                  <span class="font-mono text-success tabular-nums">91.4%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-light-surface-variant overflow-hidden">
+                  <div class="h-full bg-success rounded-full" style="width: 91.4%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="font-label text-label-md text-light-on-surface">AMS — Automotive Maintenance (164 students)</span>
+                  <span class="font-mono text-light-secondary tabular-nums">85.4%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-light-surface-variant overflow-hidden">
+                  <div class="h-full bg-light-secondary rounded-full" style="width: 85.4%;"></div>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex justify-between font-body text-body-sm">
+                  <span class="font-label text-label-md text-light-on-surface">FSD — Food Science &amp; Dietetics (122 students)</span>
+                  <span class="font-mono text-light-secondary tabular-nums">83.6%</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-light-surface-variant overflow-hidden">
+                  <div class="h-full bg-light-secondary rounded-full" style="width: 83.6%;"></div>
+                </div>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant pt-gutter-xs">Note: CSN, EPS, BOW, and TEL are excluded until their marks are formally approved.</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Course-Level Reports Table -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <div class="p-gutter-md border-b border-light-outline-variant">
+            <h2 class="font-title text-title-md text-light-on-surface">Course-Level Performance Summary</h2>
+          </div>
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Course Code</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Course Title</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Instructor</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant text-center">Students</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant text-center">Pass</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant text-center">Fail</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant text-right">Pass %</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr class="hover:bg-light-surface-container-low">
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-md">SWE 301</td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md">Software Architecture &amp; Design</td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md">Dr. Fon Grace</td>
+                <td class="px-gutter-md py-gutter-sm text-center tabular-nums">94</td>
+                <td class="px-gutter-md py-gutter-sm text-center text-success tabular-nums">88</td>
+                <td class="px-gutter-md py-gutter-sm text-center text-light-error tabular-nums">6</td>
+                <td class="px-gutter-md py-gutter-sm text-right font-mono text-success tabular-nums">93.6%</td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low">
+                <td class="px-gutter-md py-gutter-sm font-mono text-mono-md">AMS 204</td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md">Internal Combustion Engines</td>
+                <td class="px-gutter-md py-gutter-sm font-body text-body-md">Engr. Mbarga Luc</td>
+                <td class="px-gutter-md py-gutter-sm text-center tabular-nums">58</td>
+                <td class="px-gutter-md py-gutter-sm text-center text-success tabular-nums">49</td>
+                <td class="px-gutter-md py-gutter-sm text-center text-light-error tabular-nums">9</td>
+                <td class="px-gutter-md py-gutter-sm text-right font-mono text-light-secondary tabular-nums">84.5%</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

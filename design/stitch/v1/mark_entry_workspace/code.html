@@ -1,0 +1,873 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mark Entry Workspace — Academic Results Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#002046',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B365D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#00174B',
+        'light-tertiary': '#475569',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E2E8F0',
+        'light-on-tertiary-container': '#0F172A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F6F9',
+        'light-on-background': '#0D1C2E',
+        'light-surface': '#F4F6F9',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#EFF4FF',
+        'light-surface-container-high': '#E6EEFF',
+        'light-surface-container-highest': '#D5E3FC',
+        'light-on-surface': '#0D1C2E',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#1B365D',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#AEC7F7',
+        'dark-primary': '#AEC7F7',
+        'dark-on-primary': '#143057',
+        'dark-primary-container': '#1B365D',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#0053DB',
+        'dark-on-secondary-container': '#FFFFFF',
+        'dark-tertiary': '#94A3B8',
+        'dark-on-tertiary': '#0F172A',
+        'dark-tertiary-container': '#334155',
+        'dark-on-tertiary-container': '#F1F5F9',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#051425',
+        'dark-on-background': '#D5E3FC',
+        'dark-surface': '#051425',
+        'dark-surface-dim': '#051425',
+        'dark-surface-bright': '#2C3A4D',
+        'dark-surface-container-lowest': '#010F20',
+        'dark-surface-container-low': '#0D1C2E',
+        'dark-surface-container': '#122032',
+        'dark-surface-container-high': '#1D2B3D',
+        'dark-surface-container-highest': '#283648',
+        'dark-on-surface': '#D5E3FC',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#D5E3FC',
+        'dark-inverse-on-surface': '#233144',
+        'dark-inverse-primary': '#465F88',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-light-surface text-light-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Navigation Sidebar -->
+    <aside class="w-64 shrink-0 bg-light-primary-container text-light-on-primary-container flex flex-col justify-between min-h-[1024px] p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+          <div class="w-9 h-9 rounded bg-light-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg text-light-on-secondary" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-primary-container leading-tight">Academic Results</span>
+            <span class="font-label text-label-sm text-light-inverse-primary">UB College of Technology</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span class="font-body text-body-md">Dashboard</span>
+          </a>
+          <a href="../academic-sessions/AcademicSessions.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span class="font-body text-body-md">Academic Sessions</span>
+          </a>
+          <a href="../students/StudentDirectory.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span class="font-body text-body-md">Students</span>
+          </a>
+          <a href="../departments/DepartmentManagement.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+            <span class="font-body text-body-md">Departments &amp; Programmes</span>
+          </a>
+          <a href="../courses/CourseManagement.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span class="font-body text-body-md">Courses</span>
+          </a>
+          <a href="../mark-entry/MarkEntryWorkspace.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-secondary text-light-on-secondary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+            <span class="font-label text-label-lg">Mark Entry</span>
+          </a>
+          <a href="../results-review/ResultsReview.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">grading</span>
+            <span class="font-body text-body-md">Results &amp; Transcripts</span>
+          </a>
+          <a href="../reports-analytics/ReportsAnalytics.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bar_chart</span>
+            <span class="font-body text-body-md">Reports &amp; Statistics</span>
+          </a>
+          <a href="../import-export/ExcelImportWizard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+            <span class="font-body text-body-md">Import &amp; Export</span>
+          </a>
+          <a href="../communication/CommunicationWorkspace.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+            <span class="font-body text-body-md">Communication</span>
+          </a>
+          <a href="../settings-backup/SettingsAndBackup.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span class="font-body text-body-md">Settings</span>
+          </a>
+          <a href="../settings-backup/SettingsAndBackup.html#help-centre" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+            <span class="font-body text-body-md">Help &amp; Support</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-sm rounded bg-light-primary flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md text-light-inverse-primary" aria-hidden="true">verified_user</span>
+          <span class="font-label text-label-md text-light-on-primary-container">Data Safety Active</span>
+        </div>
+        <p class="font-body text-body-sm text-light-inverse-primary">Changes save automatically and back up locally every 15 minutes.</p>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md shrink-0">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">calendar_today</span>
+            <span class="font-label text-label-md text-light-on-surface">Session: 2025/2026 — First Semester</span>
+            <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <a href="../settings-backup/SettingsAndBackup.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container hover:opacity-90">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">cloud_done</span>
+            <span class="font-label text-label-sm">Backed up 10 mins ago</span>
+          </a>
+          <button type="button" aria-label="Notifications (3 pending)" class="relative inline-flex items-center justify-center p-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-1 right-1 inline-flex items-center justify-center px-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm tabular-nums">3</span>
+          </button>
+          <a href="../settings-backup/SettingsAndBackup.html#help-centre" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">help_outline</span>
+            <span class="font-label text-label-md">Guide</span>
+          </a>
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-md">MM</div>
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-light-on-surface leading-tight">Mr. Megoze</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant leading-tight">Academic Admin</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-md">
+        <!-- Page Header & Autosave Status -->
+        <section class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-light-on-surface">Mark Entry Workspace</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant">Type CA and Exam marks directly like Excel, or paste columns from a spreadsheet. Totals and grades calculate automatically.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span id="autosave-status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span>
+              <span>All changes saved</span>
+            </span>
+            <button type="button" id="undo-btn" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">undo</span>
+              <span>Undo Edit</span>
+            </button>
+            <a href="../import-export/ExcelImportWizard.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-label text-label-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload_file</span>
+              <span>Import Excel File</span>
+            </a>
+            <button type="button" id="submit-review-btn" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-secondary text-light-on-secondary hover:bg-light-primary font-label text-label-lg">
+              <span>Submit for Review</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Course Selection Bar -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md grid grid-cols-5 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Session</span>
+            <select class="rounded border-light-outline-variant font-body text-body-sm text-light-on-surface">
+              <option selected>2025/2026</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Semester</span>
+            <select class="rounded border-light-outline-variant font-body text-body-sm text-light-on-surface">
+              <option selected>First Semester</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Level</span>
+            <select class="rounded border-light-outline-variant font-body text-body-sm text-light-on-surface">
+              <option selected>Level 300</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Department</span>
+            <select class="rounded border-light-outline-variant font-body text-body-sm text-light-on-surface">
+              <option selected>CSN – Computer Science</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Course</span>
+            <select id="course-select" class="rounded border-light-secondary bg-light-surface-container font-label text-label-md text-light-on-surface">
+              <option value="CSN 304" selected>CSN 304 – Operating Systems</option>
+              <option value="CSN 301">CSN 301 – Database Systems</option>
+              <option value="CSN 302">CSN 302 – Computer Networks</option>
+            </select>
+          </label>
+        </section>
+
+        <!-- Completion Progress Banner -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md flex-1">
+            <span id="completion-status-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">In Progress</span>
+            <div class="flex-1 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span id="completion-text" class="font-label text-label-md text-light-on-surface">42 of 48 students have complete marks</span>
+                <span id="completion-pct" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">87.5% complete</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-variant overflow-hidden">
+                <div id="completion-bar" class="h-full bg-light-secondary rounded-full transition-all duration-200" style="width: 87.5%;"></div>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="filter-missing-btn" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container">Show Missing Only (6)</button>
+        </section>
+
+        <!-- Main Split: Spreadsheet Table (9 cols) + Course Info & Instructions (3 cols) -->
+        <div class="grid grid-cols-12 gap-gutter-md items-start">
+          <section class="col-span-9 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+            <table class="w-full text-left border-collapse" id="marks-table">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant sticky top-0">
+                <tr>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant w-12 text-center">S/N</th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant">Student No.</th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant">Student Name</th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant w-28 text-center">CA (/30)</th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant w-28 text-center">Exam (/70)</th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant w-20 text-center">Total</th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant w-20 text-center">Grade</th>
+                  <th scope="col" class="px-gutter-sm py-gutter-sm font-label text-label-md text-light-on-surface-variant">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-sm py-gutter-sm font-body text-body-sm text-light-on-surface-variant text-center tabular-nums">1</td>
+                  <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface">CT24A018</td>
+                  <td class="px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface">Ngwa Emmanuel Fon</td>
+                  <td class="px-gutter-sm py-gutter-sm text-center">
+                    <input type="number" min="0" max="30" value="24" aria-label="CA mark for Ngwa Emmanuel Fon" class="mark-input ca-input w-20 text-center rounded border-light-outline-variant font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                  </td>
+                  <td class="px-gutter-sm py-gutter-sm text-center">
+                    <input type="number" min="0" max="70" value="54" aria-label="Exam mark for Ngwa Emmanuel Fon" class="mark-input exam-input w-20 text-center rounded border-light-outline-variant font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                  </td>
+                  <td class="total-cell px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface text-center tabular-nums">78</td>
+                  <td class="grade-cell px-gutter-sm py-gutter-sm font-label text-label-lg text-success text-center">B+</td>
+                  <td class="status-cell px-gutter-sm py-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-sm py-gutter-sm font-body text-body-sm text-light-on-surface-variant text-center tabular-nums">2</td>
+                  <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface">CT24A019</td>
+                  <td class="px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface">Tanyi Clarisse Besong</td>
+                  <td class="px-gutter-sm py-gutter-sm text-center">
+                    <input type="number" min="0" max="30" value="27" aria-label="CA mark for Tanyi Clarisse Besong" class="mark-input ca-input w-20 text-center rounded border-light-outline-variant font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                  </td>
+                  <td class="px-gutter-sm py-gutter-sm text-center">
+                    <input type="number" min="0" max="70" value="60" aria-label="Exam mark for Tanyi Clarisse Besong" class="mark-input exam-input w-20 text-center rounded border-light-outline-variant font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                  </td>
+                  <td class="total-cell px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface text-center tabular-nums">87</td>
+                  <td class="grade-cell px-gutter-sm py-gutter-sm font-label text-label-lg text-success text-center">A</td>
+                  <td class="status-cell px-gutter-sm py-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+                  </td>
+                </tr>
+
+                <tr class="bg-warning-container">
+                  <td class="px-gutter-sm py-gutter-sm font-body text-body-sm text-on-warning-container text-center tabular-nums">3</td>
+                  <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-on-warning-container">CT24A025</td>
+                  <td class="px-gutter-sm py-gutter-sm font-body text-body-md text-on-warning-container">Fomba Cedric Ndumbe</td>
+                  <td class="px-gutter-sm py-gutter-sm text-center">
+                    <input type="number" min="0" max="30" value="21" aria-label="CA mark for Fomba Cedric Ndumbe" class="mark-input ca-input w-20 text-center rounded border-warning bg-light-surface-container-lowest font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                  </td>
+                  <td class="px-gutter-sm py-gutter-sm text-center">
+                    <input type="number" min="0" max="70" value placeholder="—" aria-label="Exam mark for Fomba Cedric Ndumbe" class="mark-input exam-input w-20 text-center rounded border-warning bg-light-surface-container-lowest font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                  </td>
+                  <td class="total-cell px-gutter-sm py-gutter-sm font-mono text-mono-md text-on-warning-container text-center tabular-nums">—</td>
+                  <td class="grade-cell px-gutter-sm py-gutter-sm font-label text-label-lg text-on-warning-container text-center">—</td>
+                  <td class="status-cell px-gutter-sm py-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-on-warning-container font-label text-label-sm">Missing Exam</span>
+                  </td>
+                </tr>
+
+                <tr class="bg-light-error-container">
+                  <td class="px-gutter-sm py-gutter-sm font-body text-body-sm text-light-on-error-container text-center tabular-nums">4</td>
+                  <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-error-container">CT24A031</td>
+                  <td class="px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-error-container">Enow Mireille Ayuk</td>
+                  <td class="px-gutter-sm py-gutter-sm text-center">
+                    <input type="number" min="0" max="30" value="35" aria-label="CA mark for Enow Mireille Ayuk" class="mark-input ca-input w-20 text-center rounded border-light-error bg-light-surface-container-lowest font-mono text-mono-md text-light-error tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                  </td>
+                  <td class="px-gutter-sm py-gutter-sm text-center">
+                    <input type="number" min="0" max="70" value="52" aria-label="Exam mark for Enow Mireille Ayuk" class="mark-input exam-input w-20 text-center rounded border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                  </td>
+                  <td class="total-cell px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-error text-center tabular-nums">!</td>
+                  <td class="grade-cell px-gutter-sm py-gutter-sm font-label text-label-lg text-light-error text-center">—</td>
+                  <td class="status-cell px-gutter-sm py-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-error font-label text-label-sm">CA &gt; 30</span>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-sm py-gutter-sm font-body text-body-sm text-light-on-surface-variant text-center tabular-nums">5</td>
+                  <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface">CT24A036</td>
+                  <td class="px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface">Mbah Boris Ndi</td>
+                  <td class="px-gutter-sm py-gutter-sm text-center">
+                    <input type="number" min="0" max="30" value="19" aria-label="CA mark for Mbah Boris Ndi" class="mark-input ca-input w-20 text-center rounded border-light-outline-variant font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                  </td>
+                  <td class="px-gutter-sm py-gutter-sm text-center">
+                    <input type="number" min="0" max="70" value="44" aria-label="Exam mark for Mbah Boris Ndi" class="mark-input exam-input w-20 text-center rounded border-light-outline-variant font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                  </td>
+                  <td class="total-cell px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface text-center tabular-nums">63</td>
+                  <td class="grade-cell px-gutter-sm py-gutter-sm font-label text-label-lg text-light-on-surface text-center">B</td>
+                  <td class="status-cell px-gutter-sm py-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+                  </td>
+                </tr>
+
+                <tr class="hover:bg-light-surface-container-low">
+                  <td class="px-gutter-sm py-gutter-sm font-body text-body-sm text-light-on-surface-variant text-center tabular-nums">6</td>
+                  <td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface">CT24A040</td>
+                  <td class="px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface">Nkemngu Vanessa Fotso</td>
+                  <td class="px-gutter-sm py-gutter-sm text-center">
+                    <input type="number" min="0" max="30" value="22" aria-label="CA mark for Nkemngu Vanessa Fotso" class="mark-input ca-input w-20 text-center rounded border-light-outline-variant font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                  </td>
+                  <td class="px-gutter-sm py-gutter-sm text-center">
+                    <input type="number" min="0" max="70" value="48" aria-label="Exam mark for Nkemngu Vanessa Fotso" class="mark-input exam-input w-20 text-center rounded border-light-outline-variant font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+                  </td>
+                  <td class="total-cell px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface text-center tabular-nums">70</td>
+                  <td class="grade-cell px-gutter-sm py-gutter-sm font-label text-label-lg text-success text-center">B+</td>
+                  <td class="status-cell px-gutter-sm py-gutter-sm">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <!-- Side Panel: Course Info & Instructions -->
+          <aside class="col-span-3 flex flex-col gap-gutter-md">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <h2 class="font-title text-title-md text-light-on-surface">Course Information</h2>
+              <div class="flex flex-col gap-gutter-xs font-body text-body-sm">
+                <div class="flex justify-between">
+                  <span class="text-light-on-surface-variant">Course</span>
+                  <span id="info-course-code" class="font-mono text-light-on-surface">CSN 304</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-light-on-surface-variant">Instructor</span>
+                  <span id="info-instructor" class="text-light-on-surface">Engr. Ndi Samuel</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-light-on-surface-variant">Credits</span>
+                  <span id="info-credits" class="text-light-on-surface tabular-nums">4</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-light-on-surface-variant">Max CA Mark</span>
+                  <span class="font-mono text-light-on-surface tabular-nums">30</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-light-on-surface-variant">Max Exam Mark</span>
+                  <span class="font-mono text-light-on-surface tabular-nums">70</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-light-surface-container border border-light-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">tips_and_updates</span>
+                <h2 class="font-title text-title-md text-light-on-surface">Mark-Entry Guide</h2>
+              </div>
+              <ul class="flex flex-col gap-gutter-xs font-body text-body-sm text-light-on-surface-variant">
+                <li>1. Press <strong>Tab</strong> or <strong>Enter</strong> to move smoothly between cells.</li>
+                <li>2. Copy a column of marks in Excel and paste directly into the first cell.</li>
+                <li>3. Red cells mean a mark is above the allowed maximum (CA 30, Exam 70).</li>
+                <li>4. Amber rows still need a missing CA or Exam mark before submission.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    (function() {
+      const courseData = {
+        'CSN 304': {
+          code: 'CSN 304',
+          title: 'Operating Systems',
+          instructor: 'Engr. Ndi Samuel',
+          credits: 4,
+          extraCompleted: 38,
+          extraTotal: 42,
+          students: [
+            { reg: 'CT24A018', name: 'Ngwa Emmanuel Fon', ca: '24', exam: '54' },
+            { reg: 'CT24A019', name: 'Tanyi Clarisse Besong', ca: '27', exam: '60' },
+            { reg: 'CT24A025', name: 'Fomba Cedric Ndumbe', ca: '21', exam: '' },
+            { reg: 'CT24A031', name: 'Enow Mireille Ayuk', ca: '35', exam: '52' },
+            { reg: 'CT24A036', name: 'Mbah Boris Ndi', ca: '19', exam: '44' },
+            { reg: 'CT24A040', name: 'Nkemngu Vanessa Fotso', ca: '22', exam: '48' }
+          ]
+        },
+        'CSN 301': {
+          code: 'CSN 301',
+          title: 'Database Systems',
+          instructor: 'Dr. Ashu Patience',
+          credits: 4,
+          extraCompleted: 39,
+          extraTotal: 39,
+          students: [
+            { reg: 'CT24A012', name: 'Achu Kelvin Nfor', ca: '26', exam: '58' },
+            { reg: 'CT24A018', name: 'Ngwa Emmanuel Fon', ca: '25', exam: '55' },
+            { reg: 'CT24A019', name: 'Tanyi Clarisse Besong', ca: '28', exam: '62' },
+            { reg: 'CT24A022', name: 'Kengne Brice Tamo', ca: '20', exam: '46' },
+            { reg: 'CT24A029', name: 'Bih Yvonne Suh', ca: '23', exam: '51' },
+            { reg: 'CT24A036', name: 'Mbah Boris Ndi', ca: '18', exam: '42' }
+          ]
+        },
+        'CSN 302': {
+          code: 'CSN 302',
+          title: 'Computer Networks',
+          instructor: 'Engr. Tabi Roland',
+          credits: 3,
+          extraCompleted: 34,
+          extraTotal: 38,
+          students: [
+            { reg: 'CT24A014', name: 'Ndi Precious Che', ca: '24', exam: '50' },
+            { reg: 'CT24A018', name: 'Ngwa Emmanuel Fon', ca: '', exam: '52' },
+            { reg: 'CT24A025', name: 'Fomba Cedric Ndumbe', ca: '22', exam: '49' },
+            { reg: 'CT24A031', name: 'Enow Mireille Ayuk', ca: '21', exam: '' },
+            { reg: 'CT24A040', name: 'Nkemngu Vanessa Fotso', ca: '25', exam: '56' },
+            { reg: 'CT24A044', name: 'Tchinda Junior Fossi', ca: '17', exam: '74' }
+          ]
+        }
+      };
+
+      let currentCourseCode = 'CSN 304';
+      let showingMissing = false;
+      const undoBtn = document.getElementById('undo-btn');
+      const courseSelect = document.getElementById('course-select');
+      const tbody = document.querySelector('#marks-table tbody');
+      const filterBtn = document.getElementById('filter-missing-btn');
+      let editHistory = [];
+      let isUndoing = false;
+
+      function calcGrade(total) {
+        if (total >= 80) return 'A';
+        if (total >= 70) return 'B+';
+        if (total >= 60) return 'B';
+        if (total >= 55) return 'C+';
+        if (total >= 50) return 'C';
+        if (total >= 45) return 'D+';
+        if (total >= 40) return 'D';
+        return 'F';
+      }
+
+      function getRowState(caVal, exVal) {
+        const ca = parseFloat(caVal);
+        const ex = parseFloat(exVal);
+        if (caVal === '' || exVal === '') {
+          const label = caVal === '' && exVal === '' ? 'Missing Marks' : (caVal === '' ? 'Missing CA' : 'Missing Exam');
+          return { type: 'missing', total: '—', grade: '—', label: label };
+        }
+        if (ca > 30 || ca < 0 || ex > 70 || ex < 0) {
+          const label = (ca > 30 || ca < 0) ? 'CA > 30' : 'Exam > 70';
+          return { type: 'error', total: '!', grade: '—', label: label };
+        }
+        const total = ca + ex;
+        return { type: 'completed', total: total, grade: calcGrade(total), label: 'Completed' };
+      }
+
+      function applyRowVisuals(row, state) {
+        const totalCell = row.querySelector('.total-cell');
+        const gradeCell = row.querySelector('.grade-cell');
+        const statusCell = row.querySelector('.status-cell');
+        const caInput = row.querySelector('.ca-input');
+        const exInput = row.querySelector('.exam-input');
+
+        totalCell.textContent = state.total;
+        gradeCell.textContent = state.grade;
+
+        if (state.type === 'missing') {
+          row.className = 'bg-warning-container';
+          totalCell.className = 'total-cell px-gutter-sm py-gutter-sm font-mono text-mono-md text-on-warning-container text-center tabular-nums';
+          gradeCell.className = 'grade-cell px-gutter-sm py-gutter-sm font-label text-label-lg text-on-warning-container text-center';
+          statusCell.innerHTML = '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-on-warning-container font-label text-label-sm">' + state.label + '</span>';
+          caInput.className = 'mark-input ca-input w-20 text-center rounded border-warning bg-light-surface-container-lowest font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary';
+          exInput.className = 'mark-input exam-input w-20 text-center rounded border-warning bg-light-surface-container-lowest font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary';
+        } else if (state.type === 'error') {
+          row.className = 'bg-light-error-container';
+          totalCell.className = 'total-cell px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-error text-center tabular-nums';
+          gradeCell.className = 'grade-cell px-gutter-sm py-gutter-sm font-label text-label-lg text-light-error text-center';
+          statusCell.innerHTML = '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-error font-label text-label-sm">' + state.label + '</span>';
+          caInput.className = 'mark-input ca-input w-20 text-center rounded border-light-error bg-light-surface-container-lowest font-mono text-mono-md text-light-error tabular-nums focus:border-light-secondary focus:ring-light-secondary';
+          exInput.className = 'mark-input exam-input w-20 text-center rounded border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary';
+        } else {
+          row.className = 'hover:bg-light-surface-container-low';
+          totalCell.className = 'total-cell px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface text-center tabular-nums';
+          const gradeColor = (state.grade === 'A' || state.grade === 'B+') ? 'text-success' : 'text-light-on-surface';
+          gradeCell.className = 'grade-cell px-gutter-sm py-gutter-sm font-label text-label-lg ' + gradeColor + ' text-center';
+          statusCell.innerHTML = '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span>';
+          caInput.className = 'mark-input ca-input w-20 text-center rounded border-light-outline-variant font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary';
+          exInput.className = 'mark-input exam-input w-20 text-center rounded border-light-outline-variant font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary';
+        }
+      }
+
+      function updateProgressBanner() {
+        const course = courseData[currentCourseCode];
+        let completedVisible = 0;
+        let issueVisible = 0;
+        course.students.forEach(function(s) {
+          const st = getRowState(s.ca, s.exam);
+          if (st.type === 'completed') completedVisible++;
+          else issueVisible++;
+        });
+        const totalStudents = course.extraTotal + course.students.length;
+        const completedStudents = course.extraCompleted + completedVisible;
+        const missingStudents = totalStudents - completedStudents;
+        const pct = Math.round((completedStudents / totalStudents) * 1000) / 10;
+
+        document.getElementById('completion-text').textContent = completedStudents + ' of ' + totalStudents + ' students have complete marks';
+        document.getElementById('completion-pct').textContent = pct + '% complete';
+        document.getElementById('completion-bar').style.width = pct + '%';
+
+        const badge = document.getElementById('completion-status-badge');
+        if (missingStudents === 0) {
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+          badge.textContent = 'Ready to Submit';
+        } else {
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm';
+          badge.textContent = 'In Progress';
+        }
+
+        filterBtn.textContent = showingMissing ? 'Show All Students' : 'Show Missing Only (' + missingStudents + ')';
+        document.getElementById('submit-modal-title').textContent = 'Submit ' + course.code + ' for Review?';
+        document.getElementById('submit-modal-desc').textContent = missingStudents === 0
+          ? 'All ' + totalStudents + ' students have valid CA and Exam marks. Ready to submit for departmental review.'
+          : missingStudents + ' students still have missing or out-of-range marks. You can submit now for departmental review, or finish those marks first.';
+      }
+
+      function updateRow(inp) {
+        const row = inp.closest('tr');
+        const idx = parseInt(row.dataset.index, 10);
+        const caVal = row.querySelector('.ca-input').value;
+        const exVal = row.querySelector('.exam-input').value;
+        courseData[currentCourseCode].students[idx].ca = caVal;
+        courseData[currentCourseCode].students[idx].exam = exVal;
+
+        const state = getRowState(caVal, exVal);
+        applyRowVisuals(row, state);
+        updateProgressBanner();
+        document.getElementById('autosave-status').innerHTML = '<span class="material-symbols-outlined text-label-md" aria-hidden="true">check_circle</span><span>Saved just now</span>';
+      }
+
+      function getVisibleRows() {
+        return Array.from(tbody.querySelectorAll('tr')).filter(function(r) {
+          return !r.hidden;
+        });
+      }
+
+      function bindTableInputs() {
+        const inputs = Array.from(tbody.querySelectorAll('.mark-input'));
+        inputs.forEach(function(inp) {
+          inp.dataset.prevValue = inp.value;
+
+          inp.addEventListener('focus', function() {
+            inp.dataset.prevValue = inp.value;
+          });
+
+          inp.addEventListener('input', function() {
+            if (!isUndoing) {
+              editHistory.push([{ input: inp, prevValue: inp.dataset.prevValue || '' }]);
+              inp.dataset.prevValue = inp.value;
+            }
+            updateRow(inp);
+          });
+
+          inp.addEventListener('keydown', function(e) {
+            const isCa = inp.classList.contains('ca-input');
+            const colSelector = isCa ? '.ca-input' : '.exam-input';
+            const currentRow = inp.closest('tr');
+            const visibleRows = getVisibleRows();
+            const rowIndex = visibleRows.indexOf(currentRow);
+
+            if (e.key === 'ArrowDown' || e.key === 'Enter') {
+              e.preventDefault();
+              const nextRow = visibleRows[rowIndex + 1];
+              if (nextRow) {
+                const target = nextRow.querySelector(colSelector);
+                target.focus();
+                target.select();
+              }
+            } else if (e.key === 'ArrowUp') {
+              e.preventDefault();
+              const prevRow = visibleRows[rowIndex - 1];
+              if (prevRow) {
+                const target = prevRow.querySelector(colSelector);
+                target.focus();
+                target.select();
+              }
+            } else if (e.key === 'ArrowRight' && isCa) {
+              const target = currentRow.querySelector('.exam-input');
+              if (target) {
+                e.preventDefault();
+                target.focus();
+                target.select();
+              }
+            } else if (e.key === 'ArrowLeft' && !isCa) {
+              const target = currentRow.querySelector('.ca-input');
+              if (target) {
+                e.preventDefault();
+                target.focus();
+                target.select();
+              }
+            }
+          });
+
+          inp.addEventListener('paste', function(e) {
+            const text = (e.clipboardData || window.clipboardData).getData('text');
+            if (!text || (!text.includes('\n') && !text.includes('\t'))) return;
+            e.preventDefault();
+
+            const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter(function(l) { return l.trim() !== ''; });
+            const visibleRows = getVisibleRows();
+            const startRowIndex = visibleRows.indexOf(inp.closest('tr'));
+            const startIsCa = inp.classList.contains('ca-input');
+            const batch = [];
+
+            lines.forEach(function(line, offset) {
+              const targetRow = visibleRows[startRowIndex + offset];
+              if (!targetRow) return;
+              const cells = line.split('\t');
+              if (startIsCa) {
+                const caInput = targetRow.querySelector('.ca-input');
+                if (caInput && cells[0] !== undefined) {
+                  batch.push({ input: caInput, prevValue: caInput.value });
+                  caInput.value = cells[0].trim();
+                  caInput.dataset.prevValue = caInput.value;
+                }
+                const exInput = targetRow.querySelector('.exam-input');
+                if (exInput && cells[1] !== undefined) {
+                  batch.push({ input: exInput, prevValue: exInput.value });
+                  exInput.value = cells[1].trim();
+                  exInput.dataset.prevValue = exInput.value;
+                }
+              } else {
+                const exInput = targetRow.querySelector('.exam-input');
+                if (exInput && cells[0] !== undefined) {
+                  batch.push({ input: exInput, prevValue: exInput.value });
+                  exInput.value = cells[0].trim();
+                  exInput.dataset.prevValue = exInput.value;
+                }
+              }
+              updateRow(targetRow.querySelector('.ca-input'));
+            });
+
+            if (batch.length > 0) {
+              editHistory.push(batch);
+            }
+          });
+        });
+      }
+
+      function renderCourse(courseCode) {
+        currentCourseCode = courseCode;
+        const course = courseData[courseCode];
+        editHistory = [];
+        showingMissing = false;
+
+        document.getElementById('info-course-code').textContent = course.code;
+        document.getElementById('info-instructor').textContent = course.instructor;
+        document.getElementById('info-credits').textContent = course.credits;
+
+        tbody.innerHTML = course.students.map(function(s, idx) {
+          return '<tr data-index="' + idx + '">' +
+            '<td class="px-gutter-sm py-gutter-sm font-body text-body-sm text-light-on-surface-variant text-center tabular-nums">' + (idx + 1) + '</td>' +
+            '<td class="px-gutter-sm py-gutter-sm font-mono text-mono-md text-light-on-surface">' + s.reg + '</td>' +
+            '<td class="px-gutter-sm py-gutter-sm font-body text-body-md text-light-on-surface">' + s.name + '</td>' +
+            '<td class="px-gutter-sm py-gutter-sm text-center"><input type="number" min="0" max="30" value="' + s.ca + '" placeholder="—" aria-label="CA mark for ' + s.name + '" class="mark-input ca-input w-20 text-center rounded border-light-outline-variant font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary"></td>' +
+            '<td class="px-gutter-sm py-gutter-sm text-center"><input type="number" min="0" max="70" value="' + s.exam + '" placeholder="—" aria-label="Exam mark for ' + s.name + '" class="mark-input exam-input w-20 text-center rounded border-light-outline-variant font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary"></td>' +
+            '<td class="total-cell px-gutter-sm py-gutter-sm font-mono text-mono-md text-center tabular-nums"></td>' +
+            '<td class="grade-cell px-gutter-sm py-gutter-sm font-label text-label-lg text-center"></td>' +
+            '<td class="status-cell px-gutter-sm py-gutter-sm"></td>' +
+          '</tr>';
+        }).join('');
+
+        Array.from(tbody.querySelectorAll('tr')).forEach(function(row, idx) {
+          const s = course.students[idx];
+          applyRowVisuals(row, getRowState(s.ca, s.exam));
+        });
+
+        bindTableInputs();
+        updateProgressBanner();
+      }
+
+      courseSelect.addEventListener('change', function() {
+        renderCourse(this.value);
+      });
+
+      if (undoBtn) {
+        undoBtn.addEventListener('click', function() {
+          const lastBatch = editHistory.pop();
+          if (!lastBatch) return;
+          isUndoing = true;
+          lastBatch.forEach(function(item) {
+            item.input.value = item.prevValue;
+            item.input.dataset.prevValue = item.prevValue;
+            updateRow(item.input);
+          });
+          isUndoing = false;
+          const firstInput = lastBatch[0].input;
+          firstInput.focus();
+          firstInput.select();
+        });
+      }
+
+      filterBtn.addEventListener('click', function() {
+        showingMissing = !showingMissing;
+        Array.from(tbody.querySelectorAll('tr')).forEach(function(row) {
+          const status = row.querySelector('.status-cell').textContent.trim();
+          row.hidden = showingMissing && status === 'Completed';
+        });
+        updateProgressBanner();
+      });
+
+      const submitModal = document.getElementById('submit-review-modal');
+      document.getElementById('submit-review-btn').addEventListener('click', () => { submitModal.hidden = false; });
+      document.getElementById('cancel-submit-review').addEventListener('click', () => { submitModal.hidden = true; });
+      document.getElementById('confirm-submit-review').addEventListener('click', () => { submitModal.hidden = true; });
+
+      renderCourse(courseSelect.value);
+    })();
+  </script>
+
+  <!-- Submit for Review Confirmation Modal -->
+  <div id="submit-review-modal" hidden class="fixed inset-0 bg-light-primary bg-opacity-50 flex items-center justify-center p-gutter-lg z-50">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg max-w-md w-full flex flex-col gap-gutter-md">
+      <h2 id="submit-modal-title" class="font-headline text-headline-md text-light-on-surface">Submit CSN 304 for Review?</h2>
+      <p id="submit-modal-desc" class="font-body text-body-md text-light-on-surface-variant">6 students still have missing or out-of-range marks. You can submit now for departmental review, or finish those marks first.</p>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+        <button type="button" id="cancel-submit-review" class="px-gutter-md py-gutter-sm rounded border border-light-outline-variant font-label text-label-md text-light-on-surface">Keep Editing</button>
+        <button type="button" id="confirm-submit-review" class="px-gutter-md py-gutter-sm rounded bg-light-secondary text-light-on-secondary font-label text-label-md">Submit for Review</button>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>
